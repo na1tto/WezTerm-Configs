@@ -122,6 +122,13 @@ config.keys = {
     },
 }
 
+-- ==========================================
+-- 6. Tamanho Inicial da Janela
+-- ==========================================
+-- Define a largura (colunas) e altura (linhas) padrão ao abrir
+config.initial_cols = 110
+config.initial_rows = 30
+
 -- Define o Windows PowerShell padrão como o programa inicial
 config.default_prog = { 'pwsh.exe', '-NoLogo' }
 
