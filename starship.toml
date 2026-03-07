@@ -1,0 +1,72 @@
+# CONFIGURAÇÕES DO STARSHIP PARA O WEZTERM (OPCIONAL)
+
+# execute no terminal e cole todo o codigo abaixo: New-Item -Path "$env:USERPROFILE\.config\starship.toml" -Force | Out-Null; notepad "$env:USERPROFILE\.config\starship.toml"
+
+# ==========================================
+# Configuração Base e Formato
+# ==========================================
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Ativa a paleta que vamos definir lá embaixo
+palette = 'catppuccin_mocha'
+
+# ==========================================
+# Customização dos Módulos
+# ==========================================
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+
+[directory]
+style = "blue"
+read_only = " "
+
+[git_branch]
+symbol = " "
+style = "mauve"
+
+[git_status]
+style = "red"
+
+[golang]
+symbol = "🐹 "
+style = "teal"
+
+[nodejs]
+symbol = " "
+style = "green"
+
+[rust]
+symbol = " "
+style = "peach"
+
+# ==========================================
+# Paleta de Cores (Catppuccin Mocha)
+# ==========================================
+[palettes.catppuccin_mocha]
+rosewater = "#f5e0dc"
+flamingo = "#f2cdcd"
+pink = "#f5c2e7"
+mauve = "#cba6f7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#94e2d5"
+sky = "#89dceb"
+sapphire = "#74c7ec"
+blue = "#89b4fa"
+lavender = "#b4befe"
+text = "#cdd6f4"
+subtext1 = "#bac2de"
+subtext0 = "#a6adc8"
+overlay2 = "#9399b2"
+overlay1 = "#7f849c"
+overlay0 = "#6c7086"
+surface2 = "#585b70"
+surface1 = "#45475a"
+surface0 = "#313244"
+base = "#1e1e2e"
+mantle = "#181825"
+crust = "#11111b"
