@@ -25,13 +25,22 @@ custom_espresso.tab_bar.inactive_tab_hover.bg_color = '#020202'
 custom_espresso.tab_bar.new_tab.bg_color = '#010101'
 custom_espresso.tab_bar.new_tab_hover.bg_color = '#020202'
 
--- Registra a nossa variação na lista de temas do WezTerm
+-- Tema claro: Catppuccin Latte, com a cor 16 (Peach) para o tema ANSI do Claude Code
+local custom_latte = wezterm.color.get_builtin_schemes()['Catppuccin Latte']
+custom_latte.indexed = custom_latte.indexed or {}
+custom_latte.indexed[16] = '#fe640b'
+-- Cinzas mais escuros para o texto secundário do Claude Code ficar legível
+custom_latte.indexed[246] = '#6c6f85' -- Subtext0
+custom_latte.indexed[247] = '#7c7f93' -- Overlay2
+
+-- Registra as nossas variações na lista de temas do WezTerm
 config.color_schemes = {
     ['Catppuccin Espresso'] = custom_espresso,
+    ['Catppuccin Latte Custom'] = custom_latte,
 }
 
--- Define o nosso novo tema customizado como o ativo
-config.color_scheme = 'Catppuccin Espresso'
+-- Define o tema ativo (troque para 'Catppuccin Espresso' para voltar ao escuro)
+config.color_scheme = 'Catppuccin Latte Custom'
 
 -- ==========================================
 -- 3. Transparência e Efeito Blur (Fundo)
@@ -59,7 +68,25 @@ config.hide_mouse_cursor_when_typing = true
 -- O 'timeout_milliseconds' significa que você tem 1 segundo para apertar a próxima tecla
 config.leader = { key = 'a', mods = 'CTRL', timeout_milliseconds = 1000 }
 
+-- Alterna entre o tema escuro (Espresso) e o claro (Latte) na janela atual
+local function alternar_tema(window, pane)
+    local overrides = window:get_config_overrides() or {}
+    local atual = overrides.color_scheme or config.color_scheme
+    if atual == 'Catppuccin Espresso' then
+        overrides.color_scheme = 'Catppuccin Latte Custom'
+    else
+        overrides.color_scheme = 'Catppuccin Espresso'
+    end
+    window:set_config_overrides(overrides)
+end
+
 config.keys = {
+
+    -- ========================================
+    -- TEMA
+    -- ========================================
+    -- Leader + t = Alterna entre tema escuro e claro
+    { key = 't', mods = 'LEADER', action = wezterm.action_callback(alternar_tema) },
 
     -- ========================================
     -- DIVIDIR A TELA (Panes)
