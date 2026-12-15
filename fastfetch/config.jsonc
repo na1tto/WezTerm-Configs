@@ -1,0 +1,85 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "iterm",
+    "source": "~/Pictures/lainfastfetch.png",
+    "width": 27,
+    "height": 12,
+    "padding": {
+      "top": 2,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " ➜  ",
+    "constants": [
+      "──────────────────────────────"
+    ]
+  },
+  "modules": [
+    "title",
+    {
+      "type": "custom",
+      "format": "{$1}",
+      "outputColor": "black"
+    },
+    {
+      "type": "os",
+      "key": " OS",
+      "keyColor": "blue"
+    },
+    {
+      "type": "kernel",
+      "key": " Kernel",
+      "keyColor": "blue"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐 Uptime",
+      "keyColor": "green"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖 Packages",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "shell",
+      "key": " Shell",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "terminal",
+      "key": " Terminal",
+      "keyColor": "magenta"
+    },
+    {
+      "type": "custom",
+      "format": "{$1}",
+      "outputColor": "black"
+    },
+    {
+      "type": "cpu",
+      "key": " CPU",
+      "keyColor": "red"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮 GPU",
+      "keyColor": "red"
+    },
+    {
+      "type": "memory",
+      "key": " Memory",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊 Disk",
+      "keyColor": "cyan"
+    },
+    "break",
+    "colors"
+  ]
+}
