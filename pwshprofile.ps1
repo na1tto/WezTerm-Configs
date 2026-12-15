@@ -15,3 +15,14 @@ Set-PSReadLineOption -Colors @{
 }
 
 Invoke-Expression (&starship init powershell)
+
+# Corrige o fastfetch com imagem: ele desenha a imagem e depois sobe o cursor um número fixo
+# de linhas para escrever as informações. Se a imagem fizer a janela rolar, as informações
+# sobem demais e cobrem o prompt. Solução: reservar o espaço antes (rolar agora), voltar o
+# cursor e então rodar o fastfetch de verdade.
+function fastfetch {
+    $rows = 18  # as informações têm 16 linhas e a imagem 14 (12 + 2 de padding); com uma folga
+    $esc = [char]27
+    [Console]::Write(("`n" * $rows) + "$esc[${rows}A")
+    & (Get-Command fastfetch -CommandType Application | Select-Object -First 1).Source @args
+}
