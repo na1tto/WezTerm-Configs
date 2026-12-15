@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☕ WezTerm Configs
+# ☕ Naitto's WezTerm Configs
 
 **A cozy, blurred-glass terminal setup for Windows 11**
 *WezTerm + PowerShell 7 + Starship, dressed in Catppuccin.*
